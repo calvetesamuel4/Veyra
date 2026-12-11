@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsAccount(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Veyra no expone información de un comprador a otro usuario.
+    // Las colecciones privadas cubren preferencias, guardados, comparaciones,
+    // alertas, informes e historial de actividad, presentes y futuros.
+    match /users/{userId} {
+      allow read, create, update: if ownsAccount(userId);
+      allow delete: if false;
+
+      match /private/{document=**} {
+        allow read, create, update, delete: if ownsAccount(userId);
+      }
+    }
+
+    // Todo lo que no esté declarado queda denegado por defecto.
+  }
+}

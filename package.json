@@ -1,0 +1,26 @@
+{
+  "name": "veyra",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:web\" \"npm:dev:api\" \"npm:dev:ai\"",
+    "dev:web": "vite",
+    "dev:api": "node --env-file=.env server/index.js",
+    "dev:ai": "python python/veyra_ai.py",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "firebase": "^12.18.0",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-router-dom": "^7.18.3",
+    "lucide-react": "latest",
+    "express": "^5.1.0",
+    "concurrently": "^9.1.2"
+  },
+  "devDependencies": {}
+}

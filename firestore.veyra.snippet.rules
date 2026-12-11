@@ -1,0 +1,10 @@
+// Añade este bloque dentro de `match /databases/{database}/documents`.
+// Es compatible con las reglas ya existentes de SmartCRM porque el acceso
+// se concede si cualquiera de los match aplicables lo permite.
+match /users/{userId} {
+  allow create, read, update: if request.auth != null && request.auth.uid == userId;
+
+  match /private/{document=**} {
+    allow read, create, update, delete: if request.auth != null && request.auth.uid == userId;
+  }
+}
